@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  kali-desktop:
+    image: linuxserver/webtop:kali-rolling
+    container_name: mi-pc-personal
+    privileged: true # Necesario para algunas herramientas de hacking
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Argentina/Buenos_Aires # CAMBIA A TU CIUDAD
+      - KEYBOARD=es-es-qwerty # Teclado en español
+      - WEBPAGE_TITLE=Mi_Laboratorio_Privado
+      - RESOLUTION=1920x1080
+      - SUDO_PASSWORD=Escribe_Aqui_Una_Clave_Muy_Larga_123 # ¡CAMBIA ESTO!
+      - VNC_PASSWORD=Otra_Clave_Distinta_Para_Entrar_456  # ¡CAMBIA ESTO!
+    ports:
+      - "3000:3000" # Acceso Web
+    volumes:
+      - lab-data:/config # Tus archivos se guardan aquí
+      - /tmp/docker-data:/var/lib/docker # Optimización de espacio en Codespaces
+    cap_add:
+      - NET_ADMIN # Para poder usar VPNs y herramientas de red
+      - SYS_ADMIN
+    security_opt:
+      - seccomp:unconfined
+    deploy:
+      resources:
+        limits:
+          cpus: '4.0'
+          memory: 16G
+    restart: unless-stopped
+
+volumes:
+  lab-data:
